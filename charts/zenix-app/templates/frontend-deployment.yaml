@@ -22,7 +22,15 @@ spec:
         app: zenix-app-frontend
     spec:
       # 2 réplicas répartis sur 2 nœuds : la perte d'un nœud ne coupe pas le site.
+      # Prod : un exemplaire sur ANAKIN (zone « lab », LAB = onduleur 2) et un ailleurs, pour survivre à une coupure
       topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: homelab/zone
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels:
+              app: zenix-app-frontend
         - maxSkew: 1
           topologyKey: kubernetes.io/hostname
           whenUnsatisfiable: ScheduleAnyway

@@ -17,7 +17,7 @@ backend:
   # Pinnée par la CI après le premier build
   image: ghcr.io/emmguardia/zenix-app-back@sha256:a25a74373b37e7a0fb14e41c40fd035773281bfd0774ed32cdb62b836b835fbc
   imagePullPolicy: IfNotPresent
-  replicas: 1
+  replicas: 2
   strategy:
     rollingUpdate:
       maxUnavailable: 0
@@ -55,7 +55,7 @@ backend:
       memory: "384Mi"
   hpa:
     enabled: true
-    minReplicas: 1
+    minReplicas: 2
     maxReplicas: 4
     cpuTarget: 70
     memoryTarget: 80

@@ -21,6 +21,15 @@ spec:
       labels:
         app: zenix-app-backend
     spec:
+      # Prod : un exemplaire sur ANAKIN (zone « lab », LAB = onduleur 2) et un ailleurs, pour survivre à une coupure
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: homelab/zone
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels:
+              app: zenix-app-backend
       imagePullSecrets:
         {{- toYaml .Values.imagePullSecrets | nindent 8 }}
       automountServiceAccountToken: false
