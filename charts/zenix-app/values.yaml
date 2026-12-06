@@ -15,7 +15,7 @@ ingress:
 # ── Backend (Node.js) ─────────────────────────────────────────────────────────
 backend:
   # Pinnée par la CI après le premier build
-  image: ghcr.io/emmguardia/zenix-app-back@sha256:a25a74373b37e7a0fb14e41c40fd035773281bfd0774ed32cdb62b836b835fbc
+  image: ghcr.io/emmguardia/zenix-app-back@sha256:f0468991291e9e660c213596b4d7978511452e6d4b88563c6878c54d914d9a24
   imagePullPolicy: IfNotPresent
   replicas: 2
   strategy:
@@ -65,7 +65,7 @@ backend:
 # ── Frontend (nginx unprivileged) ─────────────────────────────────────────────
 frontend:
   # Pinnée par la CI après le premier build
-  image: ghcr.io/emmguardia/zenix-app-front@sha256:845251b647f991e23998aee37b05f8b29848dcc42d1839f095651b3bd9287a59
+  image: ghcr.io/emmguardia/zenix-app-front@sha256:8319f372c19272bafc51568bdb52686d2ad1f5e0a02c5ab3632a0096f03d5828
   imagePullPolicy: IfNotPresent
   replicas: 2
   strategy:
