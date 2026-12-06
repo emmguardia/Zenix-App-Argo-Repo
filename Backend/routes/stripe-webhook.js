@@ -112,7 +112,12 @@ async function onInvoicePaid(invoice) {
     `**${org.name}** — ${(invoice.total / 100).toFixed(2)} € (${org.plan})\n` +
     (quantity > 0 ? `+${quantity} crédits (expirent le ${expiresAt.toLocaleDateString('fr-FR')})` : 'Formule Essentiel — aucun crédit inclus') +
     (deferred ? `\n${deferred} demande(s) reportée(s) renvoyée(s) au client pour confirmation` : '') +
-    (freeMonthApplied ? '\n🎁 **12e mois offert appliqué** — le prochain prélèvement sera à 0 €' : '')
+    (freeMonthApplied ? '\n🎁 **12e mois offert appliqué** — le prochain prélèvement sera à 0 €' : ''),
+    {
+      numero:  invoice.number,
+      date:    new Date((invoice.status_transitions?.paid_at ?? Math.floor(Date.now() / 1000)) * 1000).toISOString().slice(0, 10),
+      montant: (invoice.amount_paid ?? invoice.total) / 100,
+    }
   );
 }
 

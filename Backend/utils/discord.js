@@ -1,3 +1,5 @@
+import { notifierCerveau } from './cerveau.js';
+
 /**
  * Notification Discord (webhook) — fire and forget.
  * Ne doit jamais faire échouer l'action principale.
@@ -20,7 +22,8 @@
  * Le détail se consulte dans l'espace client, qui est le seul endroit où il doit
  * se trouver.
  */
-export async function notifyDiscord(title, message) {
+export async function notifyDiscord(title, message, encaissement = null) {
+  notifierCerveau(title, message, encaissement); // même signal vers le second cerveau (tâches)
   const url = process.env.DISCORD_WEBHOOK_URL;
   if (!url) return;
 
