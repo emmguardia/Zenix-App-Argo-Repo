@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { api, ApiError, type Me, type OrgSummary } from './api';
+import { api, ApiError, SESSION_LOST, type Me, type OrgSummary } from './api';
 
 interface AuthState {
   me: Me | null;
@@ -31,6 +31,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { refresh(); }, [refresh]);
+
+  useEffect(() => {
+    const lost = () => setMe(null);
+    window.addEventListener(SESSION_LOST, lost);
+    return () => window.removeEventListener(SESSION_LOST, lost);
+  }, []);
 
   const logout = useCallback(async () => {
     await api.post('/auth/logout');

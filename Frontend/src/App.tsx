@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth';
 import { api, type OnboardingState } from './api';
 import Layout from './components/Layout';
@@ -62,8 +62,29 @@ function ClientApp() {
   );
 }
 
+/* Renouvelle la session via Authentik, seulement au changement de page : jamais
+   pendant une saisie, donc aucun texte perdu. Transparent si Authentik est ouvert. */
+function useSessionRenewal(renewIn: number | undefined) {
+  const { pathname } = useLocation();
+  const renewAt = useRef(Infinity);
+  const lastPath = useRef(pathname);
+
+  useEffect(() => {
+    renewAt.current = renewIn === undefined ? Infinity : Date.now() + renewIn * 1000;
+  }, [renewIn]);
+
+  useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
+    if (Date.now() >= renewAt.current) {
+      window.location.assign(`/api/auth/login?next=${encodeURIComponent(pathname)}`);
+    }
+  }, [pathname]);
+}
+
 function Routed() {
   const { me, loading } = useAuth();
+  useSessionRenewal(me?.renewIn);
 
   if (loading) {
     return (

@@ -30,6 +30,7 @@ backend:
     APP_URL: https://app.zenixweb.fr
     FRONTEND_URL: https://app.zenixweb.fr
     ADMIN_GROUP: GRP Admins
+    CLIENT_GROUP: GRP Clients
     # Second cerveau : les événements de l'espace client y deviennent des tâches
     CERVEAU_WEBHOOK_URL: https://cerveau.zenixweb.fr/api/hooks/zenix
     # IDs des Prices Stripe (mode LIVE)

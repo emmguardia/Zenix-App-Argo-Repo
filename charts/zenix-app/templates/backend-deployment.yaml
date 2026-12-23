@@ -68,6 +68,8 @@ spec:
           value: {{ .Values.backend.env.FRONTEND_URL | quote }}
         - name: ADMIN_GROUP
           value: {{ .Values.backend.env.ADMIN_GROUP | quote }}
+        - name: CLIENT_GROUP
+          value: {{ .Values.backend.env.CLIENT_GROUP | quote }}
         - name: STRIPE_PRICE_START
           value: {{ .Values.backend.env.STRIPE_PRICE_START | quote }}
         - name: STRIPE_PRICE_RELAX

@@ -4,6 +4,8 @@ const ERRORS: Record<string, string> = {
   'session-expiree':        'La connexion a pris trop de temps, réessayez.',
   'auth-echec':             'La connexion a échoué, réessayez.',
   'auth-indisponible':      'Le service de connexion est momentanément indisponible, réessayez dans quelques minutes.',
+  'acces-refuse':           "Ce compte n'a pas accès à l'espace client. Contactez-nous.",
+  'compte-deja-lie':        'Cette adresse email est déjà rattachée à un autre compte. Contactez-nous.',
   'email-manquant':         "Votre compte n'a pas d'adresse email. Contactez-nous.",
 };
 

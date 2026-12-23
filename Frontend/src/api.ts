@@ -73,6 +73,7 @@ export interface AdminDocument {
 export interface Me {
   user: { id: string; email: string; name: string; admin: boolean };
   organizations: OrgSummary[];
+  renewIn: number;
 }
 
 export interface CreditGrant {
@@ -169,6 +170,14 @@ export class ApiError extends Error {
   }
 }
 
+/** Session fermée côté serveur (401) : on prévient l'app pour revenir à la connexion. */
+export const SESSION_LOST = 'zenix:session-lost';
+
+function failure(status: number, message: string): ApiError {
+  if (status === 401) window.dispatchEvent(new Event(SESSION_LOST));
+  return new ApiError(status, message);
+}
+
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const res = await fetch(`/api${path}`, {
     credentials: 'include',
@@ -177,7 +186,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-    throw new ApiError(res.status, body.error || `HTTP ${res.status}`);
+    throw failure(res.status, body.error || `HTTP ${res.status}`);
   }
   return res.json() as Promise<T>;
 }
@@ -197,7 +206,7 @@ export const api = {
     const res = await fetch(`/api${path}`, { method: 'POST', credentials: 'include', body: form });
     if (!res.ok) {
       const body = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
-      throw new ApiError(res.status, body.error || `HTTP ${res.status}`);
+      throw failure(res.status, body.error || `HTTP ${res.status}`);
     }
     return res.json() as Promise<T>;
   },
